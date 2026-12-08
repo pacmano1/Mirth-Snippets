@@ -8,8 +8,14 @@
 // from the "secrets" config map entry each time a field is resolved.
 //
 // The "secrets" config map entry is JSON, a name for each password and its EncryptionUtil.encrypt()
-// output. Make the values with the helper at the bottom of this file.
-//   {"dbPass": "{alg=AES/CBC/PKCS5Padding,cs=UTF-8,iv=...}...", "sftpPass": "{alg=AES/CBC/PKCS5Padding,cs=UTF-8,iv=...}..."}
+// output. Make the values with the helper at the bottom of this file, which prints the JSON on one line.
+// For example:
+/*
+{
+    "dbPass": "{alg=AES/CBC/PKCS5Padding,cs=UTF-8,iv=ADOu8+l8XWcb//oV1vSg/A==}S+sVdaybugAveIr6JzyTNg==",
+    "sftpPass": "{alg=AES/CBC/PKCS5Padding,cs=UTF-8,iv=Q9AvmSCW2pOLaFr6OQqX+w==}OhY5u8YT+NHAWTTMtiOT9rdGFbHLqHPbU7gvsKfLyos="
+}
+*/
 //
 // In a password field:  ${secrets.get('dbPass')}  or  ${secrets.dbPass}
 //
