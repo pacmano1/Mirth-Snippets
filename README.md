@@ -7,7 +7,7 @@ This repository contains various code snippets and utilities for working with Mi
 
 The repository is organized by different use cases. Below is a summary of the main scripts and documentation included in this repository.
 
-### Open Integratipn Engine Related Scripts
+### Open Integration Engine Related Scripts
 - **AWS_getSecret.js**: Retrieves secrets from AWS Secrets Manager for use within Mirth Connect.
 - **ActiveMQ_JMS_Listener.js**: Script to listen for messages on ActiveMQ using JMS.
 - **ActiveMQ_JMS_Sender.js**: Script to send messages to ActiveMQ using JMS.
@@ -16,6 +16,7 @@ The repository is organized by different use cases. Below is a summary of the ma
 - **mirth_and_MSSQL_withTLS.md**: Guide for connecting Mirth Connect to MSSQL with TLS.
 - **mirth_backup.md**: Mirth backup strategy and instructions.
 - **mirth_bash_backup.sh**: A bash script for automating Mirth backups.
+- **encrypted_secrets_map.js**: Keeps passwords encrypted in one config map entry and decrypts them in `${}` fields, such as connector passwords on readers and senders, with a helper to make the encrypted values.
 
 ### Database and Data Processing Utilities
 - **DBCP2.js**: Database connection pooling using DBCP2.
