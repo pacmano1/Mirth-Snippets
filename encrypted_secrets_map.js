@@ -3,9 +3,12 @@
 // Encrypted secrets map. Keeps passwords encrypted in one Configuration Map entry and uses them in any
 // field that takes ${}, with no JavaScript connector and no decrypt code in each channel.
 //
-// Fields that take ${} are Velocity templates, so they can call methods on objects in the global map.
-// The global deploy script in step 3 puts an object named "secrets" there. Its get(name) decrypts one
-// value from the "secrets" config map entry each time a field is resolved.
+// Fields that take ${} are Velocity templates, so they can call methods on objects in any map the field
+// can see: the global map everywhere, and the channel's global channel map in that channel's connectors.
+// Destinations also see the message's maps ($c and the others); a source has no message yet when it
+// resolves its fields. Step 3 puts an object named "secrets" in the global map so every channel sees it;
+// a channel's deploy script can use $gc instead to keep it to that channel. The object's get(name)
+// decrypts one value from the "secrets" config map entry each time a field is resolved.
 //
 // Fields that resolve ${} this way, from the engine source: Database Reader and Writer, File Reader and
 // Writer (every scheme: local, FTP, SFTP, SMB, WebDAV, S3), SMTP Sender, HTTP Sender, Web Service Sender,
@@ -78,8 +81,10 @@ return;
 //   var value = JSON.parse(String(cfg.get('secrets')))[key];
 // Then the next time a field is resolved it uses the new value, with no deploy.
 //
-// Never put decrypted values in a map. The Dashboard's Global Maps view shows map values: it shows the
-// secrets object as adapter1@..., but a decrypted object or map in $g shows the passwords.
+// Never put decrypted values in a map. The Dashboard's Global Maps view shows the global and global
+// channel maps, and the source, channel, connector and response maps are saved with each message in the
+// Development and Production storage modes, where the message browser shows them. The secrets object
+// itself shows as adapter1@..., not a password.
 //
 // A failed lookup (no such name, or a value that does not decrypt) logs an ERROR naming the key, and the
 // field comes out as its own text, so the other end sees a wrong password.
