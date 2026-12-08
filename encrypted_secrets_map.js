@@ -81,6 +81,11 @@ return;
 //   var value = JSON.parse(String(cfg.get('secrets')))[key];
 // Then the next time a field is resolved it uses the new value, with no deploy.
 //
+// Anyone who can edit a channel can read any secret: a field such as a File Writer template set to
+// ${secrets.get('dbPass')} writes the password out. Putting the object in $gc from one channel's deploy
+// script, instead of $g from the global deploy script, limits it to that channel, but that channel's
+// editors can still read every name in the entry unless get() only allows the names the channel needs.
+//
 // Never put decrypted values in a map. The Dashboard's Global Maps view shows the global and global
 // channel maps, and the source, channel, connector and response maps are saved with each message in the
 // Development and Production storage modes, where the message browser shows them. The secrets object
